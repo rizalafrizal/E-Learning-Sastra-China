@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sastra Cina - Universitas Brawijaya | Mandarin Learning Hub</title>
+    <meta name="description"
+        content="Platform pembelajaran Bahasa Mandarin interaktif untuk mahasiswa Sastra Cina Universitas Brawijaya. Belajar Hanzi, Tata Bahasa, dan Budaya Tiongkok.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900&family=Outfit:wght@100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar glass-panel">
+        <div class="brand">
+            <i class="fa-solid fa-dragon" style="color: var(--gold);"></i>
+            <span>SastraCina<span style="color:var(--gold)">UB</span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero" class="nav-link">Beranda</a></li>
+            <li><a href="#belajar" class="nav-link">Materi & Praktik</a></li>
+            <li><a href="#interactive" class="nav-link">Zona Interaktif</a></li>
+        </ul>
+        <a href="#belajar" class="btn-primary">Mulai Belajar</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hanzi-decoration hd-1">文</div>
+        <div class="hanzi-decoration hd-2">学习</div>
+        <div class="hanzi-decoration hd-3">UB</div>
+
+        <div class="container" style="display: flex; align-items: center; width: 100%; gap: 2rem;">
+            <div class="hero-content animate-on-scroll">
+                <div
+                    style="display: inline-block; background: rgba(255, 215, 0, 0.1); color: var(--gold); padding: 0.5rem 1rem; border-radius: 50px; font-weight: 500; margin-bottom: 1.5rem; border: 1px solid rgba(255, 215, 0, 0.3);">
+                    <i class="fa-solid fa-graduation-cap"></i> E-Learning Mahasiswa
+                </div>
+                <h1>Kuasai Bahasa Mandarin bersama <br><span>Sastra Cina UB</span></h1>
+                <p>Platform pembelajaran resmi yang dirancang modern, interaktif, dan responsif untuk mendukung
+                    perkuliahan mahasiswa Sastra Cina Universitas Brawijaya.</p>
+                <div class="hero-btns" style="display: flex; gap: 1rem;">
+                    <a href="#belajar" class="btn-primary"><i class="fa-solid fa-book-open"></i> Akses Materi</a>
+                    <a href="#interactive" class="btn-primary"
+                        style="background: transparent; border: 1px solid rgba(255,255,255,0.2);">Tes Kemampuan</a>
+                </div>
+            </div>
+
+            <div class="hero-visual animate-on-scroll">
+                <div
+                    style="position: relative; width: 400px; height: 400px; display: flex; align-items: center; justify-content: center;">
+                    <div
+                        style="position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 2px dashed rgba(255,255,255,0.1); animation: rotate 20s linear infinite;">
+                    </div>
+                    <div style="font-size: 10rem; color: var(--accent); text-shadow: 0 0 50px var(--accent-glow);"
+                        class="zh">中文</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Functional Curriculum Section -->
+    <section class="features container" id="belajar">
+        <div class="section-title animate-on-scroll">
+            <h2>Materi & Praktik Langsung</h2>
+            <div class="divider"></div>
+            <p style="color: var(--text-muted); margin-top: 1rem;">Metode belajar komprehensif: Menulis, Berbicara, dan
+                Membaca.</p>
+        </div>
+
+        <!-- Hanzi Practice -->
+        <div class="glass-panel animate-on-scroll" style="padding: 2rem; margin-bottom: 3rem;">
+            <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center;">
+                <div style="flex: 1; min-width: 300px;">
+                    <h3><i class="fa-solid fa-pen-nib" style="color: var(--gold);"></i> Kaligrafi Digital</h3>
+                    <p style="color: var(--text-muted); margin: 1rem 0;">
+                        Pilih karakter di bawah ini untuk berlatih menulis. Contoh berubah setiap hari.
+                    </p>
+
+                    <!-- New Target Display -->
+                    <div id="targetHanziDisplay" class="target-hanzi-display"></div>
+
+                    <!-- New Grid for 9 Examples -->
+                    <div id="hanziExamplesGrid" class="hanzi-examples-grid"></div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <button id="clearCanvas" class="btn-primary"
+                            style="background: #ff4757; border: none; color: white; width: 100%; box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);">
+                            <i class="fa-solid fa-eraser"></i> Hapus Kanvas
+                        </button>
+                    </div>
+                </div>
+                <div style="flex: 1; min-width: 300px;">
+                    <div class="hanzi-practice-area">
+                        <canvas id="hanziCanvas" width="300" height="300" class="drawing-canvas"></canvas>
+                        <div style="margin-top:0.5rem; color: #aaa; font-size: 0.8rem;">Drawing Area</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Conversation Practice -->
+        <div class="glass-panel animate-on-scroll" style="padding: 2rem; margin-bottom: 3rem;">
+            <div style="display: flex; flex-wrap: wrap-reverse; gap: 2rem;">
+                <div style="flex: 1; min-width: 300px;">
+                    <h4 id="chatTitle" style="color:var(--gold); margin-bottom:1rem;">Topik Hari Ini: Loading...</h4>
+                    <div class="chat-container">
+                        <!-- Filled by JS -->
+                    </div>
+                    <div class="chat-history-list" id="chatHistoryList">
+                        <!-- History filled by JS -->
+                    </div>
+                </div>
+                <div style="flex: 1; min-width: 300px;">
+                    <h3><i class="fa-solid fa-comments" style="color: var(--gold);"></i> Simulasi Percakapan Harian</h3>
+                    <p style="color: var(--text-muted); margin: 1rem 0;">
+                        Percakapan baru setiap hari! Dengarkan pelafalan native speaker (AI Audio) dan pelajari pola
+                        kalimatnya. Riwayat percakapan sebelumnya tersimpan otomatis.
+                    </p>
+                    <button id="playChatAudio" class="btn-primary"><i class="fa-solid fa-volume-high"></i> Dengarkan
+                        Percakapan</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- New Feature: Sentence Scramble Game -->
+        <div class="glass-panel animate-on-scroll" style="padding: 2rem; margin-bottom: 3rem;">
+            <div class="section-title" style="text-align: left; margin-bottom: 1rem;">
+                <h3><i class="fa-solid fa-puzzle-piece" style="color:var(--gold)"></i> Susun Kalimat (Sentence Builder)
+                </h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Latih tata bahasa (grammar) dengan menyusun kata
+                    acak menjadi kalimat yang benar.</p>
+            </div>
+
+            <div class="sentence-game-area">
+                <div id="sentenceSlot" class="sentence-slot"></div>
+                <div id="sentenceFeedback" class="feedback-msg"></div>
+                <div id="wordBank" class="word-bank"></div>
+                <button id="checkSentenceSrc" class="check-btn">Cek Jawaban</button>
+            </div>
+        </div>
+
+        <!-- Enhanced Literature & Culture -->
+        <div class="glass-panel animate-on-scroll" style="padding: 2rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3><i class="fa-solid fa-scroll" style="color: var(--gold);"></i> Galeri Budaya & Sastra</h3>
+                <div style="display:flex; gap:0.5rem;">
+                    <button id="prevCulture" class="culture-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button id="nextCulture" class="culture-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div class="culture-card" style="margin-top: 1.5rem;">
+                <div class="culture-image-placeholder">
+                    <i id="cultureIcon" class="fa-solid fa-dragon"></i>
+                </div>
+                <div class="culture-content">
+                    <h4 id="cultureTitle" style="font-size: 1.5rem; color: var(--gold); margin-bottom: 0.5rem;">Cina
+                        Naga</h4>
+                    <p id="cultureDesc" style="color: var(--text-muted);">Penjelasan budaya akan muncul di sini.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expanded Daily Vocabulary Section -->
+    <section class="interactive-zone" id="interactive" style="background: rgba(0,0,0,0.2); padding: 5rem 0;">
+        <div class="container">
+            <div class="section-title animate-on-scroll">
+                <h2>Kosakata Harian (4 Kata)</h2>
+                <div class="divider"></div>
+                <p style="color: var(--text-muted); margin-top: 1rem;">Klik icon speaker pada kartu untuk mendengarkan
+                    pengucapan.</p>
+                <div style="display:flex; justify-content:center; gap:1rem; margin-top:1rem;">
+                    <button id="viewHistoryBtn" class="btn-primary" style="font-size: 0.9rem;">Lihat Riwayat</button>
+                </div>
+
+                <div id="historyPanel" class="history-panel">
+                    <h4 style="color: var(--gold); margin-bottom: 1rem; text-align: left;">Riwayat Belajar</h4>
+                    <div id="historyContent"></div>
+                </div>
+            </div>
+            <div class="vocab-grid animate-on-scroll"></div>
+        </div>
+    </section>
+
+    <!-- Notes Section (Students Area) -->
+    <section class="container" style="padding: 5rem 0;">
+        <div class="glass-panel animate-on-scroll" style="padding: 2rem;">
+            <h3><i class="fa-solid fa-pen-to-square" style="color: var(--gold);"></i> Catatan Belajar Digital</h3>
+            <div class="notes-section" style="margin-top: 2rem;">
+                <div class="note-editor">
+                    <textarea id="noteInput" placeholder="Catat poin penting pelajaran hari ini..."></textarea>
+                    <button id="saveNoteBtn" class="btn-primary" style="width: 100%;">Simpan Catatan</button>
+                </div>
+                <div class="saved-notes-wrapper">
+                    <div id="notesList" class="saved-notes-list"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="brand" style="margin-bottom: 1rem;">
+                        <i class="fa-solid fa-dragon" style="color: var(--gold);"></i>
+                        <span>SastraCina<span style="color:var(--gold)">UB</span></span>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        Membangun jembatan budaya dan bahasa untuk masa depan yang lebih cerah bersama Universitas
+                        Brawijaya.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Program Studi</h4>
+                    <!-- Text Only as requested -->
+                    <span class="footer-text-item">Kurikulum Berbasis KKNI</span>
+                    <span class="footer-text-item">Dosen & Staff Ahli</span>
+                    <span class="footer-text-item">Kegiatan Mahasiswa Aktif</span>
+                </div>
+                <div class="footer-col">
+                    <h4>Bantuan</h4>
+                    <a href="#" id="helpBtn">Cara Penggunaan</a>
+                    <a href="https://wa.me/6285967046025" target="_blank">Kontak Admin (WhatsApp)</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Ikuti Kami</h4>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="https://instagram.com/afrzlrzll_" target="_blank" style="font-size: 1.2rem;"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="https://tiktok.com/@zalriess" target="_blank" style="font-size: 1.2rem;"><i
+                                class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="credit">
+                <p>&copy; 2024 Sastra Cina Universitas Brawijaya. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal-overlay">
+        <div class="modal-content">
+            <i id="closeHelp" class="fa-solid fa-xmark modal-close"></i>
+            <h3 style="color:var(--gold); margin-bottom:1.5rem;">Panduan Belajar</h3>
+
+            <div class="help-step">
+                <div class="step-num">1</div>
+                <div>
+                    <h4 style="color:white;">Pilih Materi</h4>
+                    <p style="color:var(--text-muted); font-size:0.9rem;">Scroll ke bagian "Materi & Praktik" untuk
+                        memilih latihan Kaligrafi, Percakapan, atau Budaya.</p>
+                </div>
+            </div>
+
+            <div class="help-step">
+                <div class="step-num">2</div>
+                <div>
+                    <h4 style="color:white;">Interaksi Langsung</h4>
+                    <p style="color:var(--text-muted); font-size:0.9rem;">Gunakan mouse/jari untuk menulis Hanzi di
+                        canvas. Klik icon speaker untuk mendengarkan audio.</p>
+                </div>
+            </div>
+
+            <div class="help-step">
+                <div class="step-num">3</div>
+                <div>
+                    <h4 style="color:white;">Simpan Catatan</h4>
+                    <p style="color:var(--text-muted); font-size:0.9rem;">Gunakan fitur Catatan Digital di bagian bawah
+                        untuk merangkum pelajaran hari ini.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
